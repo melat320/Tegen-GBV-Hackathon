@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tegen.Pages.DecoyVaultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#111827"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Top Bar -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="*,Auto"
+            Padding="18,20,18,12"
+            BackgroundColor="#182234">
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="Photo Locker" FontSize="22" FontAttributes="Bold" TextColor="#F8FAFC" />
+                <Label Text="Private personal album" FontSize="12" TextColor="#94A3B8" />
+            </VerticalStackLayout>
+            <Button
+                Grid.Column="1"
+                Text="Lock"
+                BackgroundColor="#243047"
+                TextColor="#F59E0B"
+                FontAttributes="Bold"
+                Padding="16,8"
+                CornerRadius="12"
+                VerticalOptions="Center"
+                Clicked="OnLockClicked" />
+        </Grid>
+
+        <!-- Two harmless tabs: Photos | Options -->
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="10"
+            Padding="16,12,16,8">
+            <Button Grid.Column="0" x:Name="PhotosTabBtn" Text="Photos" CornerRadius="12" Clicked="OnTabSelected" CommandParameter="Photos" />
+            <Button Grid.Column="1" x:Name="OptionsTabBtn" Text="Options" CornerRadius="12" Clicked="OnTabSelected" CommandParameter="Options" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+
+            <!-- Decoy Photos Tab -->
+            <Grid x:Name="PhotosView" RowDefinitions="Auto,*" Padding="16,4,16,12" RowSpacing="12">
+                <Grid Grid.Row="0" ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button
+                        Grid.Column="0"
+                        Text="+ Add from Gallery"
+                        BackgroundColor="#F59E0B"
+                        TextColor="#111827"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        Clicked="OnAddPhotoFromGalleryClicked" />
+                    <Button
+                        Grid.Column="1"
+                        Text="+ Take Photo"
+                        BackgroundColor="#1F2937"
+                        TextColor="#F8FAFC"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        Clicked="OnTakePhotoClicked" />
+                </Grid>
+
+                <CollectionView
+                    x:Name="PhotosCollectionView"
+                    Grid.Row="1"
+                    SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="24" Spacing="8">
+                            <Label Text="Album is empty" FontSize="17" FontAttributes="Bold" TextColor="#CBD5E1" HorizontalTextAlignment="Center" />
+                            <Label Text="Add photos to keep them organized in your private locker." FontSize="13" TextColor="#94A3B8" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                BackgroundColor="#1F2937"
+                                Stroke="#374151"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnPhotoCardTapped" CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="6">
+                                    <Image
+                                        Source="{Binding ThumbnailSource}"
+                                        Aspect="AspectFill"
+                                        HeightRequest="145"
+                                        BackgroundColor="#111827" />
+                                    <Label
+                                        Text="{Binding DisplayLabel}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="#F8FAFC"
+                                        LineBreakMode="TailTruncation"
+                                        Margin="4,0" />
+                                    <Label
+                                        Text="{Binding DateLabel}"
+                                        FontSize="11"
+                                        TextColor="#94A3B8"
+                                        Margin="4,0,4,4" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+
+            <!-- Decoy Options Tab -->
+            <ScrollView x:Name="OptionsView" IsVisible="False">
+                <VerticalStackLayout Padding="16,8,16,24" Spacing="14">
+                    <Border
+                        BackgroundColor="#1F2937"
+                        Stroke="#374151"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="16">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Photo Locker Settings" FontSize="17" FontAttributes="Bold" TextColor="#F59E0B" />
+                            <Label x:Name="DecoyCountLabel" Text="0 stored photos" FontSize="13" TextColor="#CBD5E1" />
+                            <Button
+                                Text="Change Locker PIN"
+                                BackgroundColor="#111827"
+                                TextColor="#F59E0B"
+                                FontAttributes="Bold"
+                                Clicked="OnChangeLockerPinClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Fullscreen Photo Viewer Overlay -->
+            <Grid
+                x:Name="PhotoViewerOverlay"
+                IsVisible="False"
+                BackgroundColor="#EE090D16"
+                Padding="16"
+                RowDefinitions="Auto,*,Auto"
+                RowSpacing="12">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <Label x:Name="ViewerCaptionLabel" Grid.Column="0" Text="Photo" FontSize="16" FontAttributes="Bold" TextColor="#F8FAFC" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Close" BackgroundColor="#1F2937" TextColor="#F8FAFC" Clicked="OnClosePhotoViewerClicked" />
+                </Grid>
+                <Image x:Name="ViewerImage" Grid.Row="1" Aspect="AspectFit" />
+                <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="Caption" BackgroundColor="#1F2937" TextColor="#F8FAFC" Clicked="OnEditPhotoCaptionClicked" />
+                    <Button Grid.Column="1" Text="Delete" BackgroundColor="#3F1522" TextColor="#FDA4AF" Clicked="OnDeletePhotoClicked" />
+                </Grid>
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

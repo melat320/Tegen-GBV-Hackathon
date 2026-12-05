@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tegen.Pages.SetupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0F1115"
+    NavigationPage.HasNavigationBar="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,32,22,36" Spacing="18">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Label
+                        Grid.Column="0"
+                        Text="Initial Setup"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="#F8FAFC"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="1"
+                        x:Name="CancelSetupBtn"
+                        Text="Cancel"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        BackgroundColor="Transparent"
+                        TextColor="#94A3B8"
+                        Padding="12,6"
+                        VerticalOptions="Center"
+                        Clicked="OnCancelSetupClicked" />
+                </Grid>
+                <Label
+                    Text="Once finished, this app disguises itself as a normal Calculator. Enter either PIN on the calculator followed by '=' to unlock its matching vault."
+                    FontSize="14"
+                    TextColor="#94A3B8"
+                    LineHeight="1.25" />
+            </VerticalStackLayout>
+
+            <!-- Card 1: Secret Vault PIN -->
+            <Border
+                BackgroundColor="#181C24"
+                Stroke="#2A3140"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label
+                                Text="1. Secret Vault PIN"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#14B8A6" />
+                            <Label
+                                Text="Opens your encrypted photos and hidden voice recordings."
+                                FontSize="12"
+                                TextColor="#94A3B8" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="1"
+                            x:Name="ToggleRealPinVisibilityBtn"
+                            Text="Show"
+                            FontSize="12"
+                            Padding="10,4"
+                            HeightRequest="32"
+                            MinimumHeightRequest="32"
+                            BackgroundColor="#242A36"
+                            TextColor="#CBD5E1"
+                            Clicked="OnToggleRealPinVisibilityClicked" />
+                    </Grid>
+
+                    <Entry
+                        x:Name="RealPinEntry"
+                        Placeholder="Secret PIN (4-8 digits)"
+                        PlaceholderColor="#64748B"
+                        TextColor="#F8FAFC"
+                        BackgroundColor="#101319"
+                        Keyboard="Numeric"
+                        IsPassword="True"
+                        MaxLength="8" />
+
+                    <Entry
+                        x:Name="RealPinConfirmEntry"
+                        Placeholder="Confirm Secret PIN"
+                        PlaceholderColor="#64748B"
+                        TextColor="#F8FAFC"
+                        BackgroundColor="#101319"
+                        Keyboard="Numeric"
+                        IsPassword="True"
+                        MaxLength="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Card 2: Decoy Vault PIN -->
+            <Border
+                BackgroundColor="#181C24"
+                Stroke="#2A3140"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label
+                                Text="2. Decoy Vault PIN"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#F59E0B" />
+                            <Label
+                                Text="Opens a harmless decoy photo locker if someone forces you to unlock."
+                                FontSize="12"
+                                TextColor="#94A3B8" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="1"
+                            x:Name="ToggleDecoyPinVisibilityBtn"
+                            Text="Show"
+                            FontSize="12"
+                            Padding="10,4"
+                            HeightRequest="32"
+                            MinimumHeightRequest="32"
+                            BackgroundColor="#242A36"
+                            TextColor="#CBD5E1"
+                            Clicked="OnToggleDecoyPinVisibilityClicked" />
+                    </Grid>
+
+                    <Entry
+                        x:Name="DecoyPinEntry"
+                        Placeholder="Decoy PIN (4-8 digits, must differ)"
+                        PlaceholderColor="#64748B"
+                        TextColor="#F8FAFC"
+                        BackgroundColor="#101319"
+                        Keyboard="Numeric"
+                        IsPassword="True"
+                        MaxLength="8" />
+
+                    <Entry
+                        x:Name="DecoyPinConfirmEntry"
+                        Placeholder="Confirm Decoy PIN"
+                        PlaceholderColor="#64748B"
+                        TextColor="#F8FAFC"
+                        BackgroundColor="#101319"
+                        Keyboard="Numeric"
+                        IsPassword="True"
+                        MaxLength="8" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Card 3: Covert Background Voice Recording -->
+            <Border
+                BackgroundColor="#181C24"
+                Stroke="#2A3140"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="3. Covert Voice Shortcut"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#F8FAFC" />
+                    <Label
+                        Text="Quickly tap the calculator screen to silently start recording audio in the background, and repeat to stop and encrypt it into your Secret Vault. Nothing appears on screen."
+                        FontSize="12"
+                        TextColor="#94A3B8"
+                        LineHeight="1.25" />
+
+                    <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Label
+                            Grid.Column="0"
+                            Text="Enable covert tap shortcut"
+                            TextColor="#E2E8F0"
+                            FontSize="14"
+                            VerticalOptions="Center" />
+                        <Switch
+                            Grid.Column="1"
+                            x:Name="EnableShortcutSwitch"
+                            IsToggled="True"
+                            OnColor="#14B8A6"
+                            ThumbColor="#F8FAFC" />
+                    </Grid>
+
+                    <Label Text="Tap Count (to start / stop)" FontSize="13" TextColor="#CBD5E1" />
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" x:Name="Tap2Btn" Text="2x" Clicked="OnTapCountClicked" CommandParameter="2" />
+                        <Button Grid.Column="1" x:Name="Tap3Btn" Text="3x" Clicked="OnTapCountClicked" CommandParameter="3" />
+                        <Button Grid.Column="2" x:Name="Tap4Btn" Text="4x" Clicked="OnTapCountClicked" CommandParameter="4" />
+                        <Button Grid.Column="3" x:Name="Tap5Btn" Text="5x" Clicked="OnTapCountClicked" CommandParameter="5" />
+                    </Grid>
+
+                    <Label Text="Tap Area on Calculator" FontSize="13" TextColor="#CBD5E1" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0" x:Name="ZoneAnywhereBtn" Text="Anywhere" Clicked="OnZoneClicked" CommandParameter="Anywhere" />
+                        <Button Grid.Column="1" x:Name="ZoneDisplayBtn" Text="Display Only" Clicked="OnZoneClicked" CommandParameter="Display" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" BackgroundColor="#2A3140" Margin="0,4" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Microphone Permission" FontSize="14" FontAttributes="Bold" TextColor="#F8FAFC" />
+                            <Label x:Name="MicPermissionStatusLabel" Text="Checking..." FontSize="12" TextColor="#F59E0B" />
+                        </VerticalStackLayout>
+                        <Button
+                            Grid.Column="1"
+                            x:Name="GrantMicBtn"
+                            Text="Allow Mic"
+                            BackgroundColor="#242A36"
+                            TextColor="#14B8A6"
+                            Clicked="OnGrantMicrophoneClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Error Banner -->
+            <Label
+                x:Name="ErrorLabel"
+                IsVisible="False"
+                TextColor="#FDA4AF"
+                FontSize="13"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <!-- Primary CTA -->
+            <Button
+                x:Name="FinishSetupBtn"
+                Text="Save PINs &amp; Open Calculator"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="52"
+                CornerRadius="14"
+                BackgroundColor="#14B8A6"
+                TextColor="#062825"
+                Clicked="OnFinishSetupClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

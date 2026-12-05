@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tegen.Pages.CalculatorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0F1115"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,2*,3*" Padding="16,12,16,20" RowSpacing="10">
+
+        <!-- Standard Calculator Top Toolbar -->
+        <Grid Grid.Row="0" Padding="4,4,4,0">
+            <HorizontalStackLayout HorizontalOptions="End" Spacing="6">
+                <!-- Leftmost: History (Clock icon) — secret 5-tap reset trigger -->
+                <Border
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHistoryIconTapped" />
+                    </Border.GestureRecognizers>
+                    <Path
+                        Data="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3M12,8V13L16.28,15.54L17,14.33L13.5,12.25V8H12Z"
+                        Fill="#CBD5E1"
+                        WidthRequest="22"
+                        HeightRequest="22"
+                        Aspect="Uniform"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <!-- Middle: Unit Converter (Refresh/Sync icon) — camouflage -->
+                <Border
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDummyToolbarIconTapped" />
+                    </Border.GestureRecognizers>
+                    <Path
+                        Data="M12,4V1L8,5L12,9V6A6,6 0 0,1 18,12C18,13.01 17.75,13.97 17.3,14.8L18.76,16.26C19.54,15.03 20,13.57 20,12A8,8 0 0,0 12,4M12,18A6,6 0 0,1 6,12C6,10.99 6.25,10.03 6.7,9.2L5.24,7.74C4.46,8.97 4,10.43 4,12A8,8 0 0,0 12,20V23L16,19L12,15V18Z"
+                        Fill="#CBD5E1"
+                        WidthRequest="22"
+                        HeightRequest="22"
+                        Aspect="Uniform"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <!-- Rightmost: Currency/Misc (Ruler icon) — camouflage -->
+                <Border
+                    WidthRequest="42"
+                    HeightRequest="42"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDummyToolbarIconTapped" />
+                    </Border.GestureRecognizers>
+                    <Path
+                        Data="M21,6H3C1.9,6 1,6.9 1,8V16C1,17.1 1.9,18 3,18H21C22.1,18 23,17.1 23,16V8C23,6.9 22.1,6 21,6M21,16H3V8H5V12H7V8H9V12H11V8H13V12H15V8H17V12H19V8H21V16Z"
+                        Fill="#CBD5E1"
+                        WidthRequest="22"
+                        HeightRequest="22"
+                        Aspect="Uniform"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Calculator Display Area (only area wired for covert screen 3-tap) -->
+        <Border
+            x:Name="DisplayArea"
+            Grid.Row="1"
+            BackgroundColor="#0F1115"
+            StrokeThickness="0"
+            Padding="10,12,10,8"
+            SizeChanged="OnDisplayAreaSizeChanged">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnDisplayAreaTapped" />
+            </Border.GestureRecognizers>
+
+            <Grid RowDefinitions="*,Auto,Auto" InputTransparent="True">
+                <Label
+                    x:Name="ExpressionLabel"
+                    Grid.Row="1"
+                    Text=""
+                    FontSize="22"
+                    TextColor="#94A3B8"
+                    HorizontalTextAlignment="End"
+                    LineBreakMode="HeadTruncation"
+                    MaxLines="1"
+                    InputTransparent="True" />
+
+                <Label
+                    x:Name="DisplayLabel"
+                    Grid.Row="2"
+                    Text="0"
+                    FontSize="58"
+                    FontAttributes="Bold"
+                    TextColor="#F8FAFC"
+                    HorizontalTextAlignment="End"
+                    LineBreakMode="HeadTruncation"
+                    MaxLines="1"
+                    Margin="0,4,0,0"
+                    InputTransparent="True" />
+            </Grid>
+        </Border>
+
+        <!-- Keypad Grid (5 rows x 4 columns) -->
+        <Grid
+            Grid.Row="2"
+            RowDefinitions="*,*,*,*,*"
+            ColumnDefinitions="*,*,*,*"
+            RowSpacing="12"
+            ColumnSpacing="12">
+
+            <!-- Row 0 -->
+            <Button Grid.Row="0" Grid.Column="0" Text="AC" FontSize="22" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#2C3341" TextColor="#F8FAFC" Clicked="OnClearClicked" />
+            <Button Grid.Row="0" Grid.Column="1" Text="+/-" FontSize="22" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#2C3341" TextColor="#F8FAFC" Clicked="OnToggleSignClicked" />
+            <Button Grid.Row="0" Grid.Column="2" Text="%" FontSize="24" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#2C3341" TextColor="#F8FAFC" Clicked="OnPercentClicked" />
+            <Button Grid.Row="0" Grid.Column="3" Text="÷" FontSize="28" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#F59E0B" TextColor="#111827" Clicked="OnOperatorClicked" CommandParameter="Divide" />
+
+            <!-- Row 1 -->
+            <Button Grid.Row="1" Grid.Column="0" Text="7" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="7" />
+            <Button Grid.Row="1" Grid.Column="1" Text="8" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="8" />
+            <Button Grid.Row="1" Grid.Column="2" Text="9" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="9" />
+            <Button Grid.Row="1" Grid.Column="3" Text="×" FontSize="28" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#F59E0B" TextColor="#111827" Clicked="OnOperatorClicked" CommandParameter="Multiply" />
+
+            <!-- Row 2 -->
+            <Button Grid.Row="2" Grid.Column="0" Text="4" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="4" />
+            <Button Grid.Row="2" Grid.Column="1" Text="5" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="5" />
+            <Button Grid.Row="2" Grid.Column="2" Text="6" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="6" />
+            <Button Grid.Row="2" Grid.Column="3" Text="-" FontSize="30" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#F59E0B" TextColor="#111827" Clicked="OnOperatorClicked" CommandParameter="Subtract" />
+
+            <!-- Row 3 -->
+            <Button Grid.Row="3" Grid.Column="0" Text="1" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="1" />
+            <Button Grid.Row="3" Grid.Column="1" Text="2" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="2" />
+            <Button Grid.Row="3" Grid.Column="2" Text="3" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="3" />
+            <Button Grid.Row="3" Grid.Column="3" Text="+" FontSize="28" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#F59E0B" TextColor="#111827" Clicked="OnOperatorClicked" CommandParameter="Add" />
+
+            <!-- Row 4 -->
+            <Button Grid.Row="4" Grid.Column="0" Text="0" FontSize="26" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDigitClicked" CommandParameter="0" />
+            <Button Grid.Row="4" Grid.Column="1" Text="." FontSize="28" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#F8FAFC" Clicked="OnDecimalClicked" />
+            <Button Grid.Row="4" Grid.Column="2" Text="⌫" FontSize="22" CornerRadius="22" BackgroundColor="#1E232D" TextColor="#CBD5E1" Clicked="OnBackspaceClicked" />
+            <Button Grid.Row="4" Grid.Column="3" Text="=" FontSize="28" FontAttributes="Bold" CornerRadius="22" BackgroundColor="#F59E0B" TextColor="#111827" Clicked="OnEqualsClicked" />
+
+        </Grid>
+    </Grid>
+</ContentPage>

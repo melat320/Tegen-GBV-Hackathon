@@ -1,0 +1,26 @@
+# .NET / MAUI / Visual Studio build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+TestResults/
+publish/
+
+# Android artifacts
+*.apk
+*.aab
+*.apks
+*.keystore
+*.jks
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+*.log
+
+Directory.Build.props
